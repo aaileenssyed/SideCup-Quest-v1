@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #050608;
+  --foreground: #f8fafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: rgba(41, 255, 147, 0.28);
+  color: white;
+}
+
+.terminal-grid {
+  background-image:
+    linear-gradient(rgba(41, 255, 147, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(41, 255, 147, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 50% 18%, rgba(255, 184, 77, 0.18), transparent 34%),
+    radial-gradient(circle at 50% 85%, rgba(41, 255, 147, 0.10), transparent 36%);
+  background-size: 44px 44px, 44px 44px, 100% 100%, 100% 100%;
+}
+
+.scanlines::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.035),
+    rgba(255, 255, 255, 0.035) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+  mask-image: linear-gradient(to bottom, transparent, black 14%, black 86%, transparent);
+}
+
+.binary-noise::after {
+  content: "0101 1100 0011 1010 0110 1001 1110 0001 0101 0011";
+  position: absolute;
+  inset: auto -20% 8% -20%;
+  color: rgba(41, 255, 147, 0.12);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: clamp(1rem, 2.3vw, 2.25rem);
+  letter-spacing: 0.28em;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+
+.trophy-shell {
+  clip-path: polygon(42% 0, 58% 0, 61% 13%, 76% 13%, 72% 34%, 62% 41%, 58% 58%, 67% 70%, 80% 70%, 82% 83%, 18% 83%, 20% 70%, 33% 70%, 42% 58%, 38% 41%, 28% 34%, 24% 13%, 39% 13%);
+}
+
+.stadium-oval {
+  border-radius: 50%;
+  transform: perspective(700px) rotateX(62deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
